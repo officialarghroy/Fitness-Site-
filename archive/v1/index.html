@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>TEMPER — Training Programs That Adapt to You</title>
+  <meta name="description" content="Coach-built programs that adapt to you every week. Fat loss, muscle or hybrid. 45-min sessions, gym or home. Start your 7-day free trial." />
+  <meta name="theme-color" content="#0A0A0B" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://temper.example/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TEMPER — Get built. Not burned out." />
+  <meta property="og:description" content="Coach-built training programs that adapt to you every week. Start your 7-day free trial." />
+  <meta property="og:image" content="/og.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+
+  <script>
+    /* Device tier, decided before first paint so CSS can adapt without a flash.
+       A = full desktop, B = touch / modest hardware, C = lite (reduced motion, Save-Data, low memory). */
+    (function () {
+      var d = document.documentElement, n = navigator;
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || localStorage.getItem('temper-reduce-motion') === '1';
+      var save = n.connection && n.connection.saveData;
+      var mem = n.deviceMemory || 8;
+      var coarse = matchMedia('(pointer: coarse)').matches;
+      var tier = (reduce || save || mem <= 2) ? 'c' : (coarse || mem <= 4 || (n.hardwareConcurrency || 8) <= 4) ? 'b' : 'a';
+      d.className = 'js tier-' + tier;
+      d.dataset.tier = tier;
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "name": "TEMPER", "url": "https://temper.example/", "slogan": "Training, tempered." },
+      {
+        "@type": "Product",
+        "name": "TEMPER Training Programs",
+        "description": "Coach-built adaptive training programs for fat loss, muscle and hybrid fitness.",
+        "brand": { "@type": "Brand", "name": "TEMPER" },
+        "offers": [
+          { "@type": "Offer", "name": "Program", "price": "89.00", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "All Access (annual)", "price": "288.00", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Coached (monthly)", "price": "179.00", "priceCurrency": "USD" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" data-nav>
+    <div class="nav__inner">
+      <a class="logo" href="#top" aria-label="TEMPER home">
+        <svg class="logo__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v4h-7v12h-4V8H3z" /></svg>
+        <span>TEMPER</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#method">Method</a>
+        <a href="#programs">Programs</a>
+        <a href="#results">Results</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="nav__login" href="#">Log in</a>
+        <a class="btn btn--primary btn--sm" href="#quiz" data-track="cta_click" data-location="nav">
+          <span class="btn__label"><span class="hide-sm">Find my program</span><span class="show-sm">Start free</span></span>
+          <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Temper progress rail (desktop) -->
+  <div class="rail" aria-hidden="true"><div class="rail__fill"></div><div class="rail__ticks"></div></div>
+
+  <main id="main">
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero" id="top" data-section="hero">
+      <div class="hero__media" data-hero-media>
+        <div class="hero__poster" aria-hidden="true"></div>
+        <canvas class="shader" data-shader="hero" aria-hidden="true"></canvas>
+        <div class="hero__shade" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero__content container">
+        <p class="eyebrow hero__eyebrow"><span class="dot"></span>Adaptive training programs — gym or home</p>
+        <h1 class="hero__title display" data-hero-title>
+          <span class="line"><span class="line__in">Get built.</span></span>
+          <span class="line"><span class="line__in">Not burned <em>out.</em></span></span>
+        </h1>
+        <div class="hero__bottom">
+          <div class="hero__copy">
+            <p class="hero__sub">Coach-built programs that adjust to your performance every week. You show up for 45&nbsp;minutes. The plan decides the rest: what to lift, how heavy, when to push and when to back off.</p>
+            <div class="hero__ctas">
+              <a class="btn btn--primary btn--lg" href="#quiz" data-magnetic data-track="cta_click" data-location="hero">
+                <span class="btn__label">Find my program</span>
+                <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg>
+              </a>
+              <a class="btn btn--ghost btn--lg" href="#method" data-track="cta_click" data-location="hero_secondary">
+                <svg class="btn__play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" /></svg>
+                <span class="btn__label">See how it works</span>
+              </a>
+            </div>
+            <p class="micro">60-second quiz · 7-day free trial · Cancel anytime</p>
+          </div>
+
+          <!-- Live product glimpse -->
+          <aside class="hero__card glass" aria-label="Example of an adaptive session in the TEMPER app">
+            <div class="hc__head">
+              <span class="mono">WEEK 06 · DAY 2</span>
+              <span class="chip chip--live"><span class="dot"></span>Live</span>
+            </div>
+            <p class="hc__title">Lower Strength</p>
+            <div class="hc__row">
+              <span>Trap-bar deadlift</span>
+              <span class="mono hc__load"><s>140</s> <b data-hc-load>145</b> kg × 5</span>
+            </div>
+            <div class="hc__bar"><span></span></div>
+            <p class="hc__note mono">↑ +2.5 kg · You hit every rep last week</p>
+          </aside>
+        </div>
+
+        <div class="hero__meta">
+          <p class="proof"><span class="stars" aria-hidden="true">★★★★★</span> <span data-ph>4.9</span> from <span data-ph>12,400</span> reviews · <span data-ph>38,000+</span> people training this week</p>
+          <p class="mono hero__cohort"><span class="dot"></span>Cohort 01 · starts Mon Jan 4</p>
+        </div>
+      </div>
+      <div class="hero__scroll mono" aria-hidden="true">Scroll<span></span></div>
+    </section>
+
+    <!-- ============ 2. PROOF STRIP ============ -->
+    <div class="marquee marquee--proof" aria-label="Highlights">
+      <div class="marquee__track" data-marquee>
+        <ul class="marquee__list">
+          <li><span data-ph>4.9★</span> App Store</li>
+          <li><span data-ph>38,000+</span> members</li>
+          <li><span data-ph>2.1M</span> sessions logged</li>
+          <li><span data-ph>+21%</span> avg. strength in 12 weeks</li>
+          <li>Built by certified coaches</li>
+          <li>Gym or home</li>
+          <li>Sessions from 35 min</li>
+        </ul>
+        <ul class="marquee__list" aria-hidden="true">
+          <li><span>4.9★</span> App Store</li>
+          <li><span>38,000+</span> members</li>
+          <li><span>2.1M</span> sessions logged</li>
+          <li><span>+21%</span> avg. strength in 12 weeks</li>
+          <li>Built by certified coaches</li>
+          <li>Gym or home</li>
+          <li>Sessions from 35 min</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ 3. PROBLEM ============ -->
+    <section class="problem section" id="problem" data-section="problem">
+      <div class="container">
+        <p class="eyebrow"><span class="idx">01</span>The real problem</p>
+        <h2 class="display h2 problem__title rv-title">You're not lazy.<br /><span class="ember">You're unprogrammed.</span></h2>
+        <div class="problem__body" data-illuminate>
+          <p>You've done the random YouTube workouts. The 30-day challenges. The influencer split you screenshotted at 1&nbsp;a.m. You sweat, you get sore, it feels like you're doing something. Six months later, the mirror hasn't moved.</p>
+          <p>That's not a discipline problem. <strong>It's a planning problem.</strong> Bodies change when the work gets progressively harder, in the right order, with the right recovery. Random workouts don't do that. <strong>A program does.</strong></p>
+        </div>
+
+        <ul class="pains" role="list">
+          <li class="pain rv">
+            <span class="pain__num mono">/01</span>
+            <h3>Program hopping</h3>
+            <p>Every new plan resets your progress to zero. Six restarts a year means six first weeks.</p>
+          </li>
+          <li class="pain rv">
+            <span class="pain__num mono">/02</span>
+            <h3>Guessing the weight</h3>
+            <p>Same dumbbells, same reps, same body. Muscles adapt to whatever you repeat.</p>
+          </li>
+          <li class="pain rv">
+            <span class="pain__num mono">/03</span>
+            <h3>All-or-nothing weeks</h3>
+            <p>Miss two sessions and the whole plan collapses. So you start over. Again.</p>
+          </li>
+        </ul>
+        <p class="problem__bridge rv">You don't need more motivation. <span class="text-bone">You need a better system.</span></p>
+      </div>
+    </section>
+
+    <!-- ============ 4. METHOD ============ -->
+    <section class="method" id="method" data-section="method">
+      <div class="method__pin" data-method>
+        <div class="container method__grid">
+          <div class="method__intro">
+            <p class="eyebrow"><span class="idx">02</span>The Temper Method</p>
+            <h2 class="display h2 rv-title">Steel gets stronger the same way you do.</h2>
+            <p class="lead">Blacksmiths don't toughen steel by hitting it harder. They heat it, let it rest, and repeat, and every cycle leaves it stronger than the last. Your training should work the same way. Ours does.</p>
+          </div>
+
+          <div class="method__stage">
+            <div class="method__visual" aria-hidden="true">
+              <div class="method__bar">
+                <canvas class="shader" data-shader="method"></canvas>
+                <div class="method__bar-poster"></div>
+              </div>
+              <div class="method__num display" data-method-num><span>01</span><span>02</span><span>03</span></div>
+              <div class="method__temp mono"><span data-method-temp>1,200</span>°C</div>
+            </div>
+
+            <ol class="phases" role="list">
+              <li class="phase is-active" data-phase="0">
+                <p class="phase__tag mono">01 · Heat</p>
+                <h3 class="phase__title">Targeted stress</h3>
+                <p>Every session works one goal (strength, muscle or engine) with weights calibrated to you. No junk volume. No filler circuits. No guessing.</p>
+                <span class="chip">Calibrated loads · every set</span>
+              </li>
+              <li class="phase" data-phase="1">
+                <p class="phase__tag mono">02 · Hold</p>
+                <h3 class="phase__title">Planned recovery</h3>
+                <p>Deload weeks, sleep and stress check-ins, and sessions that flex when life gets loud. Recovery isn't time off. It's where the change actually happens.</p>
+                <span class="chip">Auto-deload · every 4th week</span>
+              </li>
+              <li class="phase" data-phase="2">
+                <p class="phase__tag mono">03 · Harden</p>
+                <h3 class="phase__title">Progress that compounds</h3>
+                <p>Log your sets and the app recalibrates next week automatically. Every block starts where the last one ended, so you never start from zero again.</p>
+                <span class="chip">Recalibrated · weekly</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="method__foot">
+            <div class="spectrum" aria-hidden="true"><span data-method-progress></span></div>
+            <a class="btn btn--primary" href="#quiz" data-track="cta_click" data-location="method">
+              <span class="btn__label">Find my program</span>
+              <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. PROGRAMS ============ -->
+    <section class="programs section" id="programs" data-section="programs">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="idx">03</span>Programs</p>
+          <h2 class="display h2 rv-title">What are you building?</h2>
+          <p class="lead">Three programs, with levels for every starting point. The quiz puts you in the right one.</p>
+        </div>
+
+        <div class="cards" data-cards>
+          <article class="card rv" data-program="ignite" style="--hue: var(--ember)">
+            <div class="card__art" aria-hidden="true"><span class="card__glyph display">I</span></div>
+            <div class="card__body">
+              <span class="chip chip--tag">Fat loss</span>
+              <h3 class="card__name display">IGNITE</h3>
+              <p class="card__promise">Lose fat. Keep the muscle.</p>
+              <p class="specs mono">12 weeks · 3–5 days · 35–45 min · Gym or home</p>
+              <ul class="ticks" role="list">
+                <li>Strength training that protects your muscle while you cut</li>
+                <li>Short conditioning finishers instead of hour-long cardio</li>
+                <li>Daily step and protein targets you can actually hit</li>
+              </ul>
+              <div class="card__actions">
+                <a class="btn btn--primary" href="#pricing" data-plan-pick="ignite" data-track="cta_click" data-location="card_ignite"><span class="btn__label">Start IGNITE free</span><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg></a>
+                <button class="link" type="button" data-detail="ignite">See full program</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card rv" data-program="forge" style="--hue: var(--straw)">
+            <div class="card__art" aria-hidden="true"><span class="card__glyph display">F</span></div>
+            <div class="card__body">
+              <span class="chip chip--tag">Muscle</span>
+              <h3 class="card__name display">FORGE</h3>
+              <p class="card__promise">Build muscle you can see.</p>
+              <p class="specs mono">12 weeks · 3–5 days · 45–60 min · Gym (home edition)</p>
+              <ul class="ticks" role="list">
+                <li>Hypertrophy blocks where the weights progress themselves</li>
+                <li>Weak-point weeks for the body parts that lag behind</li>
+                <li>A physique check-in every 4 weeks</li>
+              </ul>
+              <div class="card__actions">
+                <a class="btn btn--primary" href="#pricing" data-plan-pick="forge" data-track="cta_click" data-location="card_forge"><span class="btn__label">Start FORGE free</span><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg></a>
+                <button class="link" type="button" data-detail="forge">See full program</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card rv" data-program="engine" style="--hue: var(--temper-blue)">
+            <div class="card__art" aria-hidden="true"><span class="card__glyph display">E</span></div>
+            <div class="card__body">
+              <span class="chip chip--tag">Hybrid</span>
+              <h3 class="card__name display">ENGINE</h3>
+              <p class="card__promise">Strong and fit. Not one or the other.</p>
+              <p class="specs mono">16 weeks · 4–5 days · 45–60 min · Gym + run</p>
+              <ul class="ticks" role="list">
+                <li>Strength and running in one plan, without one undoing the other</li>
+                <li>Builds to a 5K, a 10K or a hybrid fitness race</li>
+                <li>An engine test every 4 weeks to track your fitness</li>
+              </ul>
+              <div class="card__actions">
+                <a class="btn btn--primary" href="#pricing" data-plan-pick="engine" data-track="cta_click" data-location="card_engine"><span class="btn__label">Start ENGINE free</span><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg></a>
+                <button class="link" type="button" data-detail="engine">See full program</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="programs__more rv">Not sure which one? <a class="link link--ember" href="#quiz" data-track="cta_click" data-location="programs_quiz">Take the 60-second quiz →</a></p>
+      </div>
+    </section>
+
+    <!-- Program detail sheet -->
+    <dialog class="sheet" data-sheet aria-labelledby="sheet-title">
+      <div class="sheet__inner">
+        <button class="sheet__close" type="button" data-sheet-close aria-label="Close program details">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
+        </button>
+        <div data-sheet-content></div>
+      </div>
+    </dialog>
+
+    <!-- ============ 6. QUIZ ============ -->
+    <section class="quiz section" id="quiz" data-section="quiz">
+      <div class="container quiz__grid">
+        <div class="quiz__intro">
+          <p class="eyebrow"><span class="idx">04</span>Find your program</p>
+          <h2 class="display h2 rv-title">Your program in 60&nbsp;seconds.</h2>
+          <p class="lead">Four questions. One recommendation, matched to your goal, experience, schedule and equipment.</p>
+        </div>
+
+        <div class="quiz__panel glass" data-quiz>
+          <div class="quiz__progress" aria-hidden="true"><span data-quiz-progress></span></div>
+          <p class="quiz__count mono" data-quiz-count aria-live="polite">Question 1 of 4</p>
+
+          <form class="quiz__form" data-quiz-form novalidate>
+            <fieldset class="q is-active" data-step="0">
+              <legend class="q__title">What are you building?</legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="goal" value="fat" /><span>Lose fat</span></label>
+                <label class="opt"><input type="radio" name="goal" value="muscle" /><span>Build muscle</span></label>
+                <label class="opt"><input type="radio" name="goal" value="hybrid" /><span>Get strong <em>and</em> fit</span></label>
+                <label class="opt"><input type="radio" name="goal" value="all" /><span>Honestly, all of it</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-step="1" hidden>
+              <legend class="q__title">How long have you been training?</legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="exp" value="0" /><span>Just starting</span></label>
+                <label class="opt"><input type="radio" name="exp" value="1" /><span>Less than a year</span></label>
+                <label class="opt"><input type="radio" name="exp" value="2" /><span>1–3 years</span></label>
+                <label class="opt"><input type="radio" name="exp" value="3" /><span>3+ years</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-step="2" hidden>
+              <legend class="q__title">How many days a week can you <em>really</em> train?</legend>
+              <p class="q__hint">Be honest. Consistency beats ambition.</p>
+              <div class="opts opts--3">
+                <label class="opt"><input type="radio" name="days" value="3" /><span>3 days</span></label>
+                <label class="opt"><input type="radio" name="days" value="4" /><span>4 days</span></label>
+                <label class="opt"><input type="radio" name="days" value="5" /><span>5+ days</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q" data-step="3" hidden>
+              <legend class="q__title">Where will you train?</legend>
+              <div class="opts opts--3">
+                <label class="opt"><input type="radio" name="where" value="gym" /><span>Full gym</span></label>
+                <label class="opt"><input type="radio" name="where" value="home" /><span>Home with dumbbells</span></label>
+                <label class="opt"><input type="radio" name="where" value="bw" /><span>Mostly bodyweight</span></label>
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="result" data-quiz-result hidden tabindex="-1">
+            <p class="mono result__kicker">Your match</p>
+            <p class="result__name display" data-result-name>FORGE</p>
+            <p class="result__meta mono" data-result-meta>Level 2 · 4 days a week · Gym</p>
+            <p class="result__why" data-result-why></p>
+            <div class="result__actions">
+              <a class="btn btn--primary btn--lg" href="#pricing" data-result-cta data-track="cta_click" data-location="quiz_result">
+                <span class="btn__label">Start my free week</span>
+                <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg>
+              </a>
+              <button class="link" type="button" data-quiz-restart>Retake quiz</button>
+            </div>
+            <form class="email" data-email-form>
+              <label for="quiz-email" class="email__label">Or email me my plan. <span class="text-ash">We'll send your first week of workouts. No spam.</span></label>
+              <div class="email__row">
+                <input id="quiz-email" type="email" name="email" placeholder="you@email.com" autocomplete="email" required />
+                <button class="btn btn--ghost" type="submit"><span class="btn__label">Send</span></button>
+              </div>
+              <p class="email__status mono" data-email-status aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="quiz__nav">
+            <button class="link" type="button" data-quiz-back hidden>← Back</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. APP ============ -->
+    <section class="app section" id="app" data-section="app">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="idx">05</span>The app</p>
+          <h2 class="display h2 rv-title">A coach in your pocket. <span class="text-ash">Without the $400 invoice.</span></h2>
+        </div>
+
+        <div class="app__grid">
+          <ol class="features" role="list" data-features>
+            <li class="feature is-active" data-feature="0"><button type="button"><span class="mono">01</span><span class="feature__title">Today's session, ready</span></button><p>Open the app and hit start. Warm-up, sets, reps, rest timer. Zero planning.</p></li>
+            <li class="feature" data-feature="1"><button type="button"><span class="mono">02</span><span class="feature__title">Weights that update themselves</span></button><p>Hit your reps and next week goes up. Miss them and it adjusts. No spreadsheets, no guesswork.</p></li>
+            <li class="feature" data-feature="2"><button type="button"><span class="mono">03</span><span class="feature__title">Every exercise, demonstrated</span></button><p><span data-ph>300+</span> HD demos filmed from three angles, with the cues coaches actually use.</p></li>
+            <li class="feature" data-feature="3"><button type="button"><span class="mono">04</span><span class="feature__title">Swap anything</span></button><p>Machine taken? Tap swap. You get an equivalent exercise with the same training effect.</p></li>
+            <li class="feature" data-feature="4"><button type="button"><span class="mono">05</span><span class="feature__title">Nutrition without the meal plan</span></button><p>Calorie and protein targets plus a flexible meal builder. Eat food you like and hit your numbers.</p></li>
+            <li class="feature" data-feature="5"><button type="button"><span class="mono">06</span><span class="feature__title">Progress you can see</span></button><p>Strength curves, body measurements and a photo timeline that shows what the mirror misses.</p></li>
+          </ol>
+
+          <div class="phone-wrap">
+            <div class="phone" aria-hidden="true">
+              <div class="phone__notch"></div>
+              <div class="phone__screen">
+                <!-- 0 Today -->
+                <div class="scr is-active" data-screen="0">
+                  <p class="scr__kicker mono">Week 06 · Day 2</p>
+                  <p class="scr__h">Lower Strength</p>
+                  <p class="scr__sub mono">48 min · 5 exercises</p>
+                  <ul class="scr__list">
+                    <li><span>Trap-bar deadlift</span><span class="mono">4 × 5</span></li>
+                    <li><span>Bulgarian split squat</span><span class="mono">3 × 8</span></li>
+                    <li><span>Romanian deadlift</span><span class="mono">3 × 10</span></li>
+                    <li><span>Hamstring curl</span><span class="mono">3 × 12</span></li>
+                    <li><span>Loaded carry</span><span class="mono">3 × 40m</span></li>
+                  </ul>
+                  <div class="scr__timer"><span class="mono">REST</span><b class="mono" data-timer>1:30</b></div>
+                  <div class="scr__btn">Start session</div>
+                </div>
+                <!-- 1 Weights -->
+                <div class="scr" data-screen="1">
+                  <p class="scr__kicker mono">Auto-progression</p>
+                  <p class="scr__h">Trap-bar deadlift</p>
+                  <div class="scr__stat">
+                    <span class="mono">Last week</span>
+                    <b class="mono">140 kg × 5 <i>✓</i></b>
+                  </div>
+                  <div class="scr__stat scr__stat--hot">
+                    <span class="mono">This week</span>
+                    <b class="mono roll"><span class="roll__col" data-roll><span>140</span><span>142.5</span><span>145</span></span> kg</b>
+                  </div>
+                  <p class="scr__note">All 5 reps hit at RPE 7. Load increased.</p>
+                  <div class="scr__spark"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 52 L33 46 L66 47 L100 36 L133 30 L166 22 L200 12" /></svg></div>
+                </div>
+                <!-- 2 Demo -->
+                <div class="scr" data-screen="2">
+                  <p class="scr__kicker mono">Exercise library</p>
+                  <p class="scr__h">Romanian deadlift</p>
+                  <div class="scr__video">
+                    <svg viewBox="0 0 120 120" class="figure"><circle cx="60" cy="22" r="8"/><path class="fig-body" d="M60 30 L58 62 L48 98 M58 62 L68 98 M60 38 L44 62 M60 38 L76 62"/><path class="fig-bar" d="M30 66 H90"/></svg>
+                    <div class="scr__angles"><span class="is-on">Front</span><span>Side</span><span>45°</span></div>
+                  </div>
+                  <ul class="scr__cues">
+                    <li>Soft knees, push hips back</li>
+                    <li>Bar stays close to your legs</li>
+                    <li>Stop when hamstrings stretch</li>
+                  </ul>
+                </div>
+                <!-- 3 Swap -->
+                <div class="scr" data-screen="3">
+                  <p class="scr__kicker mono">Swap exercise</p>
+                  <p class="scr__h">Machine taken?</p>
+                  <div class="swap">
+                    <div class="swap__card swap__card--out"><span class="mono">Current</span><b>Leg press</b></div>
+                    <div class="swap__arrow mono">⇅ same stimulus</div>
+                    <div class="swap__card swap__card--in"><span class="mono">Swap to</span><b>Goblet squat</b><em class="mono">Quads · knee-dominant</em></div>
+                  </div>
+                  <div class="scr__btn">Confirm swap</div>
+                </div>
+                <!-- 4 Nutrition -->
+                <div class="scr" data-screen="4">
+                  <p class="scr__kicker mono">Today's targets</p>
+                  <p class="scr__h">Nutrition</p>
+                  <div class="rings">
+                    <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="50"/><circle class="ring ring--a" cx="60" cy="60" r="50"/><circle class="ring-bg" cx="60" cy="60" r="36"/><circle class="ring ring--b" cx="60" cy="60" r="36"/></svg>
+                    <div class="rings__label"><b class="mono">1,840</b><span class="mono">/ 2,340 kcal</span></div>
+                  </div>
+                  <div class="macros">
+                    <div><span class="mono">Protein</span><b class="mono">142 / 180 g</b></div>
+                    <div><span class="mono">Steps</span><b class="mono">8.2k / 9k</b></div>
+                  </div>
+                </div>
+                <!-- 5 Progress -->
+                <div class="scr" data-screen="5">
+                  <p class="scr__kicker mono">12-week trend</p>
+                  <p class="scr__h">Strength +21%</p>
+                  <div class="chart">
+                    <svg viewBox="0 0 220 110" preserveAspectRatio="none"><defs><linearGradient id="chartg" x1="0" x2="1"><stop offset="0" stop-color="#E8C46A"/><stop offset=".5" stop-color="#6D4BA6"/><stop offset="1" stop-color="#2F63D6"/></linearGradient></defs><path class="chart__line" d="M0 96 C30 92 40 84 60 80 S100 66 120 58 S170 40 190 28 S210 18 220 14"/></svg>
+                  </div>
+                  <div class="thumbs"><span>W1</span><span>W4</span><span>W8</span><span>W12</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="app__foot mono rv">iOS · Android · Web · Works offline in gyms with no signal</p>
+      </div>
+    </section>
+
+    <!-- ============ 8. RESULTS ============ -->
+    <section class="results section" id="results" data-section="results">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="idx">06</span>Results</p>
+          <h2 class="display h2 rv-title">Proof, not promises.</h2>
+        </div>
+
+        <div class="stats">
+          <div class="stat rv"><b class="stat__num display" data-count="92" data-suffix="%" data-ph>92%</b><span>still training at week 12</span></div>
+          <div class="stat rv"><b class="stat__num display" data-count="21" data-prefix="+" data-suffix="%" data-ph>+21%</b><span>average strength gain</span></div>
+          <div class="stat rv"><b class="stat__num display" data-count="4.9" data-decimals="1" data-suffix="★" data-ph>4.9★</b><span>from <span data-ph>12,400</span> reviews</span></div>
+        </div>
+
+        <div class="ba rv" data-ba style="--pos: 50%">
+          <div class="ba__img ba__img--before"><span class="ba__slot mono">Member photo slot · Week 0</span></div>
+          <div class="ba__img ba__img--after"><span class="ba__slot mono">Member photo slot · Week 12</span></div>
+          <div class="ba__handle" aria-hidden="true"><span></span></div>
+          <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare week 0 and week 12 photos" data-ba-range />
+          <span class="ba__tag mono ba__tag--l">Week 0</span>
+          <span class="ba__tag mono ba__tag--r">Week 12</span>
+          <p class="ba__caption mono">[Member name], [age] · FORGE · 12 weeks</p>
+        </div>
+      </div>
+
+      <div class="quotes" aria-label="Member testimonials">
+        <div class="marquee" data-marquee data-dir="1">
+          <div class="marquee__track">
+            <ul class="marquee__list quotes__list">
+              <li class="quote"><span class="sample mono">Sample</span><p>"I'd started and quit four programs in two years. This is the first one I finished, and then I signed up for the next block."</p><footer class="mono">Member name, 34 · FORGE · 12 wks</footer></li>
+              <li class="quote"><span class="sample mono">Sample</span><p>"45 minutes, four mornings a week, before the kids wake up. Down 9 kg and lifting more than I did at 25."</p><footer class="mono">Member name, 41 · IGNITE · 16 wks</footer></li>
+              <li class="quote"><span class="sample mono">Sample</span><p>"I ran my first 10K and deadlifted twice my bodyweight in the same month."</p><footer class="mono">Member name, 29 · ENGINE · 16 wks</footer></li>
+            </ul>
+            <ul class="marquee__list quotes__list" aria-hidden="true">
+              <li class="quote"><span class="sample mono">Sample</span><p>"I'd started and quit four programs in two years. This is the first one I finished, and then I signed up for the next block."</p><footer class="mono">Member name, 34 · FORGE · 12 wks</footer></li>
+              <li class="quote"><span class="sample mono">Sample</span><p>"45 minutes, four mornings a week, before the kids wake up. Down 9 kg and lifting more than I did at 25."</p><footer class="mono">Member name, 41 · IGNITE · 16 wks</footer></li>
+              <li class="quote"><span class="sample mono">Sample</span><p>"I ran my first 10K and deadlifted twice my bodyweight in the same month."</p><footer class="mono">Member name, 29 · ENGINE · 16 wks</footer></li>
+            </ul>
+          </div>
+        </div>
+        <div class="marquee" data-marquee data-dir="-1">
+          <div class="marquee__track marquee__track--rev">
+            <ul class="marquee__list quotes__list">
+              <li class="quote"><span class="sample mono">Sample</span><p>"The weights just go up. I stopped thinking about what to do and started actually doing it."</p><footer class="mono">Member name, 37 · FORGE · 24 wks</footer></li>
+              <li class="quote"><span class="sample mono">Sample</span><p>"Missed a week with the flu. The plan eased me back in instead of making me start over."</p><footer class="mono">Member name, 31 · IGNITE · 12 wks</footer></li>
+              <li class="quote"><span class="sample mono">Sample</span><p>"Home edition, two dumbbells, a bench. Strongest I've been since college."</p><footer class="mono">Member name, 45 · FORGE Home · 12 wks</footer></li>
+            </ul>
+            <ul class="marquee__list quotes__list" aria-hidden="true">
+              <li class="quote"><span class="sample mono">Sample</span><p>"The weights just go up. I stopped thinking about what to do and started actually doing it."</p><footer class="mono">Member name, 37 · FORGE · 24 wks</footer></li>
+              <li class="quote"><span class="sample mono">Sample</span><p>"Missed a week with the flu. The plan eased me back in instead of making me start over."</p><footer class="mono">Member name, 31 · IGNITE · 12 wks</footer></li>
+              <li class="quote"><span class="sample mono">Sample</span><p>"Home edition, two dumbbells, a bench. Strongest I've been since college."</p><footer class="mono">Member name, 45 · FORGE Home · 12 wks</footer></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <p class="disclosure">Real members. Results vary with starting point, consistency and nutrition. Featured members completed at least <span data-ph>80%</span> of their sessions.</p>
+        <div class="center rv">
+          <a class="btn btn--primary btn--lg" href="#quiz" data-track="cta_click" data-location="results"><span class="btn__label">Find my program</span><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. COACHES ============ -->
+    <section class="coaches section" id="coaches" data-section="coaches">
+      <div class="container coaches__grid">
+        <div class="coach__portrait rv" aria-hidden="true">
+          <div class="coach__img" data-parallax><span class="mono">Head coach portrait</span></div>
+          <div class="coach__badge glass"><span class="mono">Head of Programming</span><b>[Coach name]</b><span class="mono text-ash">[CSCS · MSc Exercise Science]</span></div>
+        </div>
+        <div class="coaches__copy">
+          <p class="eyebrow"><span class="idx">07</span>The coaches</p>
+          <h2 class="display h2 rv-title">Built by coaches. <span class="text-ash">Not by influencers.</span></h2>
+          <p class="lead">Every TEMPER program is written by credentialed strength coaches with <span data-ph>40+ combined years</span> of coaching everyone from first-timers to competitive athletes. Then it's tested on real members for <span data-ph>12 weeks</span> before it ships.</p>
+          <blockquote class="pull">
+            <p>"The best program is the one you finish. So we build programs people finish."</p>
+            <footer class="mono">[Coach name], Head of Programming</footer>
+          </blockquote>
+          <ul class="creds mono" role="list"><li data-ph>CSCS</li><li data-ph>NASM</li><li data-ph>Precision Nutrition</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10. COMPARISON ============ -->
+    <section class="compare section" id="compare" data-section="compare">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="idx">08</span>The math</p>
+          <h2 class="display h2 rv-title">Better than free. <span class="text-ash">Cheaper than a trainer.</span></h2>
+        </div>
+        <div class="table-wrap rv">
+          <table class="table">
+            <caption class="sr-only">TEMPER compared with free workouts and a personal trainer</caption>
+            <thead>
+              <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Free workouts</th><th scope="col">Personal trainer</th><th scope="col" class="is-us">TEMPER</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Structured progression</th><td><i class="x" role="img" aria-label="No"></i></td><td><i class="ok" role="img" aria-label="Yes"></i></td><td class="is-us"><i class="ok" role="img" aria-label="Yes"></i></td></tr>
+              <tr><th scope="row">Adapts to you every week</th><td><i class="x" role="img" aria-label="No"></i></td><td><i class="ok" role="img" aria-label="Yes"></i></td><td class="is-us"><i class="ok" role="img" aria-label="Yes"></i></td></tr>
+              <tr><th scope="row">Available at 5 a.m.</th><td><i class="ok" role="img" aria-label="Yes"></i></td><td><i class="x" role="img" aria-label="No"></i></td><td class="is-us"><i class="ok" role="img" aria-label="Yes"></i></td></tr>
+              <tr><th scope="row">Form guidance</th><td class="text-ash">Hit or miss</td><td><i class="ok" role="img" aria-label="Yes"></i></td><td class="is-us"><i class="ok" role="img" aria-label="Yes"></i></td></tr>
+              <tr><th scope="row">Nutrition targets</th><td><i class="x" role="img" aria-label="No"></i></td><td class="text-ash">Sometimes</td><td class="is-us"><i class="ok" role="img" aria-label="Yes"></i></td></tr>
+              <tr class="table__price"><th scope="row">Cost per month</th><td class="mono">$0</td><td class="mono">$400–$800</td><td class="is-us mono"><b>$24</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare__line rv"><span class="display">79¢ a day.</span> Less than the coffee you drink before training.</p>
+      </div>
+    </section>
+
+    <!-- ============ 11. PRICING ============ -->
+    <section class="pricing section" id="pricing" data-section="pricing">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow"><span class="idx">09</span>Pricing</p>
+          <h2 class="display h2 rv-title">Start free. Stay because it works.</h2>
+          <div class="toggle" role="radiogroup" aria-label="Billing period" data-billing>
+            <button type="button" role="radio" aria-checked="false" data-period="monthly">Monthly</button>
+            <button type="button" role="radio" aria-checked="true" data-period="annual">Annual <span class="toggle__save mono">Save 38%</span></button>
+            <span class="toggle__pill" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="plans">
+          <article class="plan rv">
+            <p class="plan__name mono">Program</p>
+            <p class="plan__price"><span class="cur">$</span><span class="display amt">89</span><span class="per">one-time</span></p>
+            <p class="plan__line">One program. Yours to keep.</p>
+            <ul class="ticks" role="list">
+              <li>One 12- or 16-week program, all levels</li>
+              <li>Full exercise library</li>
+              <li>App access for your program</li>
+              <li>Lifetime access</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="#" data-checkout="program" data-track="plan_select" data-tier="program"><span class="btn__label">Buy a program</span></a>
+            <p class="plan__micro">Pick your program at checkout.</p>
+          </article>
+
+          <article class="plan plan--featured rv">
+            <span class="plan__badge mono">★ Most chosen</span>
+            <p class="plan__name mono">All Access</p>
+            <p class="plan__price"><span class="cur">$</span><span class="display amt" data-price-amt>24</span><span class="per">/mo</span></p>
+            <p class="plan__billing mono" data-price-note>Billed annually · $288/yr</p>
+            <p class="plan__line">Every program. Every new block.</p>
+            <ul class="ticks" role="list">
+              <li>All 3 programs, every level</li>
+              <li>A new training block every month</li>
+              <li>Adaptive weights and nutrition targets</li>
+              <li>Switch programs anytime; progress carries over</li>
+              <li>Member community and monthly challenges</li>
+              <li data-annual-only><b>New Year Kickstart bonus</b>: 2-week primer, nutrition guide, 1 coach form review</li>
+            </ul>
+            <a class="btn btn--primary btn--block btn--lg" href="#" data-checkout="all-access" data-magnetic data-track="plan_select" data-tier="all_access"><span class="btn__label">Start 7-day free trial</span><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg></a>
+            <p class="plan__micro">$0 today. We'll remind you 2 days before your trial ends. Cancel in 2 taps.</p>
+            <p class="plan__terms" data-terms>After 7 days, $288/year until you cancel. Cancel anytime in the app or online.</p>
+          </article>
+
+          <article class="plan rv">
+            <p class="plan__name mono">Coached</p>
+            <p class="plan__price"><span class="cur">$</span><span class="display amt">179</span><span class="per">/mo</span></p>
+            <p class="plan__line">Everything, plus a human.</p>
+            <ul class="ticks" role="list">
+              <li>Everything in All Access</li>
+              <li>Your own coach, with weekly check-ins</li>
+              <li>Video form reviews within 24 h</li>
+              <li>Plan adjusted around your life, injuries and goals</li>
+              <li>Direct messaging</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="#" data-checkout="coached" data-track="plan_select" data-tier="coached"><span class="btn__label">Apply for coaching</span></a>
+            <p class="plan__micro">Each coach takes a maximum of 30 athletes.</p>
+          </article>
+        </div>
+        <p class="pricing__foot mono">30-day money-back guarantee on every plan · Secure checkout by Stripe · Apple Pay · Google Pay</p>
+      </div>
+    </section>
+
+    <!-- ============ 12. GUARANTEE ============ -->
+    <section class="guarantee section" id="guarantee" data-section="guarantee">
+      <div class="container guarantee__grid">
+        <div class="seal" data-seal aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs><path id="sealpath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+            <circle cx="100" cy="100" r="96" class="seal__ring" />
+            <circle cx="100" cy="100" r="60" class="seal__core" />
+            <g class="seal__spin"><text><textPath href="#sealpath">30-DAY TEMPER GUARANTEE · 30-DAY TEMPER GUARANTEE ·</textPath></text></g>
+            <text x="100" y="96" text-anchor="middle" class="seal__big">30</text>
+            <text x="100" y="120" text-anchor="middle" class="seal__small">DAYS</text>
+          </svg>
+        </div>
+        <div>
+          <h2 class="display h2 rv-title">Do the work for 30 days. <span class="ember">Love it, or it's free.</span></h2>
+          <p class="lead">Follow your program for 30 days. If you don't feel stronger, fitter and more in control of your training, email us and we'll refund every cent. No forms. No interrogation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 13. FAQ ============ -->
+    <section class="faq section" id="faq" data-section="faq">
+      <div class="container faq__grid">
+        <div class="faq__head">
+          <p class="eyebrow"><span class="idx">10</span>FAQ</p>
+          <h2 class="display h2 rv-title">Questions, answered.</h2>
+          <p class="lead">Still unsure? <a class="link link--ember" href="mailto:hello@temper.example">Email a coach</a>. A human replies within a day.</p>
+        </div>
+        <div class="faq__list" data-faq>
+          <details name="faq"><summary>I'm a complete beginner. Is this too much?<i aria-hidden="true"></i></summary><div class="faq__a"><p>No. Every program has a Foundation level that teaches the movements first and builds from your real starting point. The quiz places you there.</p></div></details>
+          <details name="faq"><summary>I can only train at home.<i aria-hidden="true"></i></summary><div class="faq__a"><p>IGNITE and FORGE both have home editions built for dumbbells, or bodyweight only. Pick "home" in the quiz.</p></div></details>
+          <details name="faq"><summary>How long are the sessions?<i aria-hidden="true"></i></summary><div class="faq__a"><p>35–60 minutes, depending on the program. Every session shows its length before you start, and there's a 30-minute "short on time" version for busy days.</p></div></details>
+          <details name="faq"><summary>Do I have to follow a diet?<i aria-hidden="true"></i></summary><div class="faq__a"><p>No meal plans. You get calorie and protein targets and a flexible meal builder. Eat food you like and hit your numbers.</p></div></details>
+          <details name="faq"><summary>What if I miss a session, or a whole week?<i aria-hidden="true"></i></summary><div class="faq__a"><p>Nothing breaks. The plan shifts your week, and after a longer break it eases you back in. You never restart from zero.</p></div></details>
+          <details name="faq"><summary>I have an old injury.<i aria-hidden="true"></i></summary><div class="faq__a"><p>Swap any exercise for an equivalent that works around it. Coached members get a plan built around it. For anything serious, check with your doctor or physio first.</p></div></details>
+          <details name="faq"><summary>How does the free trial work?<i aria-hidden="true"></i></summary><div class="faq__a"><p>$0 today and full access for 7 days. We remind you 2 days before it ends. Cancel in two taps and you won't be charged.</p></div></details>
+          <details name="faq"><summary>Can I switch programs?<i aria-hidden="true"></i></summary><div class="faq__a"><p>On All Access, anytime. Your strength data carries over, so the new program starts at the right weights.</p></div></details>
+          <details name="faq"><summary>What do I need?<i aria-hidden="true"></i></summary><div class="faq__a"><p>A phone (iOS or Android) or a browser. The app works offline.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 14. FINAL CTA ============ -->
+    <section class="final" id="final" data-section="final">
+      <canvas class="shader" data-shader="final" aria-hidden="true"></canvas>
+      <div class="final__poster" aria-hidden="true"></div>
+      <div class="container final__inner">
+        <p class="eyebrow eyebrow--center"><span class="dot"></span>Cohort 01 starts Monday, Jan 4</p>
+        <h2 class="display final__title" data-final-title>
+          <span class="line"><span class="line__in">The next 12 weeks</span></span>
+          <span class="line"><span class="line__in">will pass anyway.</span></span>
+        </h2>
+        <p class="final__sub">Make them count. Take the 60-second quiz, start your free week tonight, and let the plan do the thinking.</p>
+        <a class="btn btn--primary btn--xl" href="#quiz" data-magnetic data-track="cta_click" data-location="final">
+          <span class="btn__label">Find my program</span>
+          <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg>
+        </a>
+        <p class="micro">7-day free trial · 30-day guarantee · Cancel anytime</p>
+      </div>
+      <div class="marquee marquee--final" aria-hidden="true">
+        <div class="marquee__track">
+          <p class="marquee__list display">Get built — not burned out — get built — not burned out —&nbsp;</p>
+          <p class="marquee__list display">Get built — not burned out — get built — not burned out —&nbsp;</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 15. FOOTER ============ -->
+  <footer class="footer" data-section="footer">
+    <div class="container">
+      <div class="footer__top">
+        <form class="newsletter" data-newsletter>
+          <label for="nl-email" class="newsletter__label">One training insight a week.<span class="text-ash"> Two-minute read. No fluff.</span></label>
+          <div class="email__row">
+            <input id="nl-email" type="email" name="email" placeholder="you@email.com" autocomplete="email" required />
+            <button class="btn btn--primary" type="submit"><span class="btn__label">Subscribe</span></button>
+          </div>
+          <p class="email__status mono" data-nl-status aria-live="polite"></p>
+        </form>
+        <nav class="footer__cols" aria-label="Footer">
+          <div><p class="mono">Programs</p><a href="#programs">IGNITE</a><a href="#programs">FORGE</a><a href="#programs">ENGINE</a></div>
+          <div><p class="mono">Company</p><a href="#">About</a><a href="#coaches">Coaches</a><a href="#">Careers</a></div>
+          <div><p class="mono">Support</p><a href="#">Help center</a><a href="mailto:hello@temper.example">Contact</a><a href="#">Cancel subscription</a></div>
+          <div><p class="mono">Legal</p><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookies</a><a href="#">Refund policy</a></div>
+        </nav>
+      </div>
+      <p class="footer__disclaimer">Consult a physician before starting any exercise program. TEMPER does not provide medical advice. Results vary from person to person.</p>
+      <div class="footer__bottom mono">
+        <span>© 2026 TEMPER · Training, tempered.</span>
+        <button class="link" type="button" data-motion-toggle>Reduce motion: <span data-motion-state>off</span></button>
+      </div>
+    </div>
+    <div class="wordmark display" aria-hidden="true" data-wordmark>TEMPER</div>
+  </footer>
+
+  <!-- Sticky mobile CTA -->
+  <div class="sticky-cta" data-sticky-cta>
+    <span class="mono">7-day free trial</span>
+    <a class="btn btn--primary btn--sm" href="#quiz" data-track="cta_click" data-location="sticky_mobile"><span class="btn__label">Find my program</span><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" /></svg></a>
+  </div>
+
+  <!-- Contextual cursor (desktop, tier A only) -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label mono"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>
