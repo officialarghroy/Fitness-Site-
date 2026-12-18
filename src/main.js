@@ -1,25 +1,17 @@
 import { CONFIG } from './config.js';
 
-/* ---------- Buy buttons → checkout links ---------- */
-const toast = document.getElementById('toast');
-let toastTimer;
-function showToast(msg) {
-  toast.textContent = msg;
-  toast.classList.add('is-on');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('is-on'), 3200);
-}
-
+/* ---------- Buy buttons → Stripe Payment Links.
+   Until a program's link is set in src/config.js, its button shows "Coming soon" and does nothing. ---------- */
 document.querySelectorAll('[data-buy]').forEach((btn) => {
   const url = CONFIG.checkout[btn.dataset.buy];
-  if (url) btn.href = url;
-  btn.addEventListener('click', (e) => {
-    window.dataLayer?.push({ event: 'begin_checkout', program: btn.dataset.buy });
-    if (!url) {
-      e.preventDefault();
-      showToast('Checkout link not set yet. Add it in src/config.js.');
-    }
-  });
+  if (url) {
+    btn.href = url;
+  } else {
+    btn.removeAttribute('href');
+    btn.setAttribute('aria-disabled', 'true');
+    btn.classList.add('is-soon');
+    btn.textContent = 'Coming soon';
+  }
 });
 
 /* ---------- Mobile buy bar: visible after the hero, hidden while programs are on screen ---------- */
