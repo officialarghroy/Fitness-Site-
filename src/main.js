@@ -1,11 +1,16 @@
 import { CONFIG } from './config.js';
 
 /* ---------- Buy buttons → Stripe Payment Links.
-   Until a program's link is set in src/config.js, its button shows "Coming soon" and does nothing. ---------- */
+   Until a program's link is set in src/config.js, its button opens the program for free (CONFIG.preview).
+   With no link and no preview address, it shows "Coming soon" and does nothing. ---------- */
 document.querySelectorAll('[data-buy]').forEach((btn) => {
   const url = CONFIG.checkout[btn.dataset.buy];
+  const preview = CONFIG.preview?.[btn.dataset.buy];
   if (url) {
     btn.href = url;
+  } else if (preview) {
+    btn.href = preview;
+    btn.textContent = `View ${btn.dataset.buy.toUpperCase()}`;
   } else {
     btn.removeAttribute('href');
     btn.setAttribute('aria-disabled', 'true');

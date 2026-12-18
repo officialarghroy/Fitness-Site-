@@ -45,7 +45,7 @@ On phones a small "Choose program" bar appears at the bottom once you scroll pas
 ## Before launch
 
 - **Checkout links:** paste a Stripe Payment Link for each program in `src/config.js`.
-  Until then that program's button shows "Coming soon". Never put a program page address (`/p/...`) in `src/config.js` or anywhere on the public pages: anyone could open it without paying. Never put a Stripe secret key in this project: the build stops if it finds one.
+  For now, until a link is pasted, that program's button opens the program for free (the `preview` block in `src/config.js`). **When you start selling, delete the `preview` block**: while those `/p/...` addresses are in the public code, anyone can open the programs without paying. Never put a Stripe secret key in this project: the build stops if it finds one.
 - **After payment:** in each Payment Link's "After payment" settings, choose "Don't show confirmation page" and redirect buyers to that program's private page, for example `https://<your site>/p/forge-13bf64e678`.
 - **Program review:** the programs were drafted with AI. Have a qualified person review them before selling.
 - **Domain:** once you have one, add a canonical link and `og:url` to each page, make every `og:image` a full address (`https://<domain>/og.png`), and add a `sitemap.xml` (listed in `public/robots.txt`).
