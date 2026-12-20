@@ -1,4 +1,4 @@
-# Temper: business facts
+# ApexRepClub: business facts
 
 This file is the only source for site copy.
 
@@ -7,13 +7,13 @@ This file is the only source for site copy.
 
 ## Company
 
-- **Brand:** Temper
+- **Brand:** ApexRepClub
 - **Legal business:** Sentinel Automations LLC
 - **Address:** 7901 4th St N, Ste 300, St. Petersburg, FL 33702, USA
 - **Support email:** michael@sentinelautomations.com
 - **Support reply time:** within 1 business day
 - **Phone:** +1 626 348 6976
-- **Domain:** [DOMAIN: not chosen yet]
+- **Domain:** [DOMAIN: not connected yet]
 
 ## Products
 
@@ -22,7 +22,7 @@ This file is the only source for site copy.
 - **Price:** $89 USD each
 - **Billing:** one-time payment, no subscription
 - **Use:** personal use only
-- **Lifetime access:** buyers keep access to the program they bought, including its updates, for as long as Temper offers that program
+- **Lifetime access:** buyers keep access to the program they bought, including its updates, for as long as ApexRepClub offers that program
 - **Best seller:** FORGE. The owner confirmed this is based on real sales, so the site can use "Most popular".
 
 ## Program details (confirmed by the owner on 2026-12-17)

@@ -1,4 +1,4 @@
-# TEMPER — landing page (simple version)
+# ApexRepClub — landing page (simple version)
 
 A plain, fast site that sells three 12-week programs (IGNITE, FORGE, ENGINE) at $89 each.
 No animation libraries, no images: a home page plus policy pages, one stylesheet, ~1 KB of JavaScript.
