@@ -163,6 +163,12 @@ svg { display: block; }
 .plan--pop:hover { border-color: var(--accent); }
 .plan__tag { position: absolute; top: -13px; left: 28px; padding: 5px 12px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .plan h3 { font-size: 34px; letter-spacing: .02em; }
+.plan__soon { display: block; margin-top: 10px; font-size: 14px; }
+.plan__soon a, .pricebox__soon a { color: var(--accent-hi); text-underline-offset: 3px; }
+.plan__soon a:hover, .pricebox__soon a:hover { color: var(--text); }
+.pricebox { margin-top: 14px; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.pricebox .plan__price { margin: 0; padding: 0; border: 0; }
+.pricebox__soon { margin-top: 10px; font-size: 15px; color: var(--muted); }
 .plan__goal { margin-top: 6px; color: var(--muted); }
 .plan__price { margin: 22px 0 22px; padding-bottom: 22px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; }
 .plan__price strong { font: 800 48px/1 var(--display); font-stretch: 80%; color: var(--text); margin-right: 6px; }
@@ -182,7 +188,6 @@ svg { display: block; }
 
 @media (max-width: 900px) {
   .plans { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; gap: 28px; }
-  .plan--pop { order: -1; }
 }
 
 /* ---------- included ---------- */
