@@ -88,7 +88,9 @@ svg { display: block; }
 }
 .nav__in { display: flex; align-items: center; gap: 24px; height: 64px; }
 .logo { text-transform: uppercase; display: inline-flex; align-items: center; gap: 10px; font: 800 20px/1 var(--display); font-stretch: 90%; letter-spacing: .06em; text-decoration: none; }
-.logo svg { width: 28px; height: 28px; }
+.logo img { height: 28px; width: auto; }
+.logo b { color: var(--accent, #FF5A1F); font-weight: inherit; }
+.logo--sm img { height: 22px; }
 .nav__links { display: flex; gap: 28px; margin-left: auto; }
 .nav__links a { font-size: 15px; color: var(--muted); text-decoration: none; transition: color .2s; }
 .nav__links a:hover { color: var(--text); }

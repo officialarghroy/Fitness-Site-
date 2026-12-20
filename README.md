@@ -65,5 +65,5 @@ netlify.toml      Netlify build settings, clean URLs, security and cache headers
 BUSINESS.md       the only source for site facts
 src/main.js       buy buttons, mobile buy bar, FAQ
 src/config.js     Stripe Payment Links
-public/           fonts, icons (favicon.svg/.ico, apple-touch-icon.png), social image (og.png, made from og.svg), robots.txt
+public/           fonts, icons (favicon.ico, icon-192/512.png, logo-mark.png, apple-touch-icon.png), social image (og.png, made from og.svg), robots.txt
 ```
