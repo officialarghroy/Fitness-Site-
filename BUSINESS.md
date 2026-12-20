@@ -23,11 +23,11 @@ This file is the only source for site copy.
 - **Billing:** one-time payment, no subscription
 - **Use:** personal use only
 - **Lifetime access:** buyers keep access to the program they bought, including its updates, for as long as ApexRepClub offers that program
-- **Best seller:** FORGE. The owner confirmed this is based on real sales, so the site can use "Most popular".
+- **Best seller:** FORGE. Do NOT label it "Most popular" for now (removed on 2026-12-20 ahead of Stripe's review).
 
 ## Program details (confirmed by the owner on 2026-12-17)
 
-- **All programs:** 12 weeks; 3–5 training days a week; sessions about 45 minutes; every session laid out, getting a little harder each week; plans start easy and build up gradually; suitable for beginners.
+- **All programs:** 12 weeks; 3–5 training days a week; sessions about 45 minutes; every session laid out, the plan builds up gradually, with easier recovery weeks where planned; suitable for beginners.
 - **Versions:** a full-gym version (standard gym equipment) and a home version (a pair of adjustable dumbbells and a resistance band).
 - **Exercise guide:** written step-by-step instructions for every movement. No videos.
 - **Nutrition guide:** simple calorie and protein targets plus easy meal ideas. No strict diet.
@@ -40,7 +40,7 @@ This file is the only source for site copy.
 ## Delivery
 
 - Digital only. Nothing is shipped.
-- Right after payment, Stripe sends the buyer to that program's private page (`/p/...`). No account or login.
+- Right after payment, Stripe sends the buyer to that program's private page (a secret address, not listed anywhere on the site). No account or login. Online checkout is not open yet (as of 2026-12-20); the site shows public sample pages at `/preview/<program>` instead.
 - Buyers bookmark the page. Lost links are resent by email on request (reply within 1 business day).
 - Tracker and nutrition entries are saved in the buyer's browser on their device only.
 

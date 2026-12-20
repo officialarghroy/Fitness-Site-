@@ -3,3 +3,5 @@ dist
 .DS_Store
 .claude/settings.local.json
 .netlify
+.env.local
+.env*.local

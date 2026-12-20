@@ -32,9 +32,12 @@
   status = 200
 
 [[redirects]]
-  from = "/p/:page"
-  to = "/p/:page.html"
+  from = "/preview/:page"
+  to = "/preview/:page.html"
   status = 200
+
+# The full program pages are served at secret addresses. Their redirects and headers are generated at
+# build time (vite.config.js) and are not listed here. Any other address, including the old /p/..., shows 404.html.
 
 # Security headers for every page.
 # Content-Security-Policy: only this site's own scripts, fonts and images may load. Inline styles are allowed
@@ -48,19 +51,6 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
     Strict-Transport-Security = "max-age=31536000"
-
-# Program pages are private: keep them out of search engines and don't leak their address to other sites.
-[[headers]]
-  for = "/p/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-    Referrer-Policy = "no-referrer"
-
-# The program pages' code files: also private.
-[[headers]]
-  for = "/assets/p/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
 
 # Built files have a content hash in their name, so browsers can keep them for a year.
 [[headers]]
